@@ -1,0 +1,34 @@
+body{
+  font-family: 'Courier New', Courier, monospace;
+  background-color: #1e6c10;
+  color: #1a1a2e;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+
+#grid {
+    height: 432px;
+    width: 480px;
+
+    box-shadow: 0 2px 4px rgba(0,0,0,0.5) inset, 0 1px 0 #fff;
+    display: flex;
+    flex-wrap: wrap;
+    background: url('imgs/u4DVsx6.png');
+    background-size: cover;
+    position: relative;
+    padding: 0;
+}
+
+#grid div {
+    height: 48px;
+    width: 48px;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+}
