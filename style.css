@@ -1,6 +1,6 @@
 body{
   font-family: 'Courier New', Courier, monospace;
-  background-color: #1e6c10;
+  background-color: #4CBB17;
   color: #1a1a2e;
 
   display: flex;
@@ -16,10 +16,11 @@ body{
     height: 432px;
     width: 480px;
 
-    box-shadow: 0 2px 4px rgba(0,0,0,0.5) inset, 0 1px 0 #fff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.5) inset, 0 1px 0 rgba(0,0,0,0.1);
     display: flex;
     flex-wrap: wrap;
-    background: url('imgs/u4DVsx6.png');
+    background: lightblue;
+    /* background: url('imgs/u4DVsx6.png'); */
     background-size: cover;
     position: relative;
     padding: 0;
@@ -31,4 +32,44 @@ body{
     background-size: cover;
     background-repeat: no-repeat;
     background-position: center;
+}
+
+.path {
+    background-image: url('imgs/path.png');
+}
+
+.dirt {
+    background: url(imgs/dirt.png);
+}
+
+.top-left-dirt {
+    background: url(imgs/top-left-dirt.png);
+}
+
+.top-dirt {
+    background: url(imgs/top-dirt.png);
+}
+
+.left-dirt {
+    background: url(imgs/left-dirt.png);
+}
+
+.bottom-left-dirt {
+    background: url(imgs/bottom-left-dirt.png);
+}
+
+.bottom-dirt {
+    background: url(imgs/bottom-dirt.png);
+}
+
+.bottom-right-dirt {
+    background: url(imgs/bottom-right-dirt.png);
+}
+
+.right-dirt {
+    background: url(imgs/right-dirt.png);
+}
+
+.top-right-dirt {
+    background: url(imgs/top-right-dirt.png);
 }
