@@ -1,5 +1,5 @@
 body{
-  font-family: 'Courier New', Courier, monospace;
+  font-family: monospace;
   background-color: #1a1a2e;
   color: #1a1a2e;
 
@@ -11,7 +11,7 @@ body{
   overflow: hidden;
 }
 
-
+/* grid and things */
 #grid {
     height: 432px;
     width: 480px;
@@ -42,3 +42,35 @@ body{
     background: url(imgs/dirt1.png);
 }
 
+/* Menu and things */
+.menu{
+    margin-top: 30px;
+
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    width: 480px;
+}
+
+.menu button{
+    border: 3px solid #AAFF00;
+    border-radius: 10px;
+    background-color: #228b2232;
+    padding: 5px 100px;
+    color: #228B22;
+    letter-spacing: 5px;
+    font-family: monospace;
+    font-weight: bold;
+}
+
+.menu button:hover{
+    cursor: pointer;
+}
+
+/* header and things */
+
+#frontview p{
+    color: #228B22;
+    font-weight: bolder;
+    letter-spacing: 5px;
+}

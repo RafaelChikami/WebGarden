@@ -1,5 +1,4 @@
 document.addEventListener('DOMContentLoaded', () => {
-
     const grid = document.querySelector('#grid');
     const width = 10;
     const tileSize = 48;
@@ -8,7 +7,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     /*
         (space) = regular dirt
-
         - = path;
     */
 
@@ -53,4 +51,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
     createBoard();
+});
+
+document.addEventListener('click', (e) => {
+    const editButton = document.querySelector('#edit-button');
+    if(e.target === editButton){
+        console.log('open menu');
+    }
 });
