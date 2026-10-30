@@ -7,10 +7,6 @@ document.addEventListener('DOMContentLoaded', () => {
     let arrowPosition = 40;
 
     /*
-        y,w,x,z = corner dirt walls
-        a,b = side dirt walls
-        c,d = top/bottom dirt walls
-
         (space) = regular dirt
 
         - = path;
@@ -18,13 +14,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const map = [
         '----------',
-        '-yccccccw-',
-        '-a      b-',
-        '-a      b-',
-        '-a      b-',
-        '-a      b-',
-        '-a      b-',
-        '-xddddddz-',
+        '-        -',
+        '-        -',
+        '-        -',
+        '-        -',
+        '-        -',
+        '-        -',
+        '-        -',
         '----------',
 
     ];
@@ -51,30 +47,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 break;
             case ' ':
                 square.classList.add('dirt');
-                break;
-            case 'y':
-                square.classList.add('top-left-dirt');
-                break;
-            case 'c':
-                square.classList.add('top-dirt');
-                break;
-            case 'a':
-                square.classList.add('left-dirt');
-                break;
-            case 'x':
-                square.classList.add('bottom-left-dirt');
-                break;
-            case 'd':
-                square.classList.add('bottom-dirt');
-                break;
-            case 'z':
-                square.classList.add('bottom-right-dirt');
-                break;
-            case 'b':
-                square.classList.add('right-dirt');
-                break;
-            case 'w':
-                square.classList.add('top-right-dirt');
                 break;
         }
     }

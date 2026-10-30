@@ -1,6 +1,6 @@
 body{
   font-family: 'Courier New', Courier, monospace;
-  background-color: #4CBB17;
+  background-color: #1a1a2e;
   color: #1a1a2e;
 
   display: flex;
@@ -35,41 +35,10 @@ body{
 }
 
 .path {
-    background-image: url('imgs/path.png');
+    background-image: url('imgs/path2.png');
 }
 
 .dirt {
-    background: url(imgs/dirt.png);
+    background: url(imgs/dirt1.png);
 }
 
-.top-left-dirt {
-    background: url(imgs/top-left-dirt.png);
-}
-
-.top-dirt {
-    background: url(imgs/top-dirt.png);
-}
-
-.left-dirt {
-    background: url(imgs/left-dirt.png);
-}
-
-.bottom-left-dirt {
-    background: url(imgs/bottom-left-dirt.png);
-}
-
-.bottom-dirt {
-    background: url(imgs/bottom-dirt.png);
-}
-
-.bottom-right-dirt {
-    background: url(imgs/bottom-right-dirt.png);
-}
-
-.right-dirt {
-    background: url(imgs/right-dirt.png);
-}
-
-.top-right-dirt {
-    background: url(imgs/top-right-dirt.png);
-}
