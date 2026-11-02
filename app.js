@@ -1,3 +1,9 @@
+let selected = null;
+function selectedChanged(value){
+    selected = value;
+    console.log(selected);
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     const grid = document.querySelector('#grid');
     const width = 10;
@@ -71,9 +77,34 @@ document.addEventListener('click', (e) => {
         const menu = document.querySelector('.menu');
         menu.appendChild(newEditButton);
     }
+    if(e.target.classList.contains('decoration-img')){
+        const id = e.target.parentElement.id;
+        const decoration = document.getElementById(id);
+
+        if(decoration.classList.contains('selected')){
+            decoration.classList.remove('selected');
+            selectedChanged(null);
+        }else{
+            const others = document.querySelectorAll('.selected');
+            if(others.length > 0){
+                for(let i = 0; i < others.length; i++){
+                    others[i].classList.remove('selected');
+                }
+            }
+
+            decoration.classList.add('selected');
+            selectedChanged(id);
+            console.log(selected);
+        }
+    }
 
     function decorationMenu(){
-        const decorationsList = [['path2', 'Path'], ['tree1', 'Tree'], ['fountain1', 'Fountain']];
+        const decorationsList = [
+            ['path2', 'Path'],
+            ['tree1', 'Tree'],
+            ['fountain1', 'Fountain'],
+            ['dirt1', 'Dirt']
+        ];
 
         const menu = document.querySelector('.menu');
 
@@ -88,6 +119,7 @@ document.addEventListener('click', (e) => {
 
             const image = document.createElement('img');
             image.setAttribute('src', `imgs/${decorationsList[i][0]}.png`);
+            image.classList.add('decoration-img');
 
             const paragraph = document.createElement('p');
             paragraph.innerText = decorationsList[i][1];
@@ -109,6 +141,3 @@ function createAnElement(tag, classs, parent){
     return newElement;
 }
 
-function selectDecoration(){
-
-}
