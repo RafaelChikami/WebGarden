@@ -31,7 +31,11 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     /*
         (space) = regular dirt
-        - = path;
+        - = path
+        t = tree
+        f = fountain
+        o = flowers
+
     */
 
     let map = [
@@ -70,6 +74,15 @@ document.addEventListener('DOMContentLoaded', () => {
                 break;
             case ' ':
                 square.classList.add('dirt');
+                break;
+            case 't':
+                square.classList.add('tree');
+                break;
+            case 'f':
+                square.classList.add('fountain');
+                break;
+            case 'o':
+                square.classList.add('flowers');
                 break;
         }
     }
