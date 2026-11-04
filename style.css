@@ -42,6 +42,17 @@ body{
     background: url(imgs/dirt1.png);
 }
 
+
+.arrow {
+    position: absolute;
+    width: 48px;
+    height: 48px;
+    z-index: 10;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-image: url(imgs/arrow.png);
+}
 /* Menu and things */
 .menu{
     margin-top: 30px;

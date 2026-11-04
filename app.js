@@ -4,6 +4,11 @@ function selectedChanged(value){
     console.log(selected);
 }
 
+let arrow = false;
+function arrowChanged(){
+    arrow === true ? arrow = false : arrow = true;
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     const grid = document.querySelector('#grid');
     const width = 10;
@@ -55,6 +60,56 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    function createArrow(){
+        const arrowElement = document.createElement('div');
+        arrowElement.classList.add('arrow');
+        arrowElement.id = 'arrow';
+        arrowElement.style.left = `${(arrowPosition % width) * tileSize}px`; //cuida da coluna 0
+        arrowElement.style.top = `${Math.floor(arrowPosition / width) * tileSize}px`; //cuida da linha
+        grid.appendChild(arrowElement);
+    }
+
+    function moveArrow(direction){
+        const arrowElement = document.createElement('div');
+        let newPosition = arrowPosition;
+
+        switch(direction){
+            case 'left':
+                if(arrowPosition % width !== 0) newPosition = arrowPosition -1;
+                break;
+            case 'right':
+                if(arrowPosition % width !== width -1) newPosition = arrowPosition + 1;
+                break;
+            case 'up':
+                if(arrowPosition - width >= 0) newPosition = arrowPosition - width
+                break;
+            case 'down':
+                if(arrowPosition + width < width * 9) newPosition = arrowPosition + width;
+                break;
+        }
+    }
+
+
+    document.addEventListener('keydown', (e) => {
+        switch(e.code){
+            case 'ArrowLeft':
+                e.preventDefault();
+                moveArrow('left');
+                break;
+            case 'ArrowRight':
+                e.preventDefault();
+                moveArrow('right');
+                break;
+            case 'ArrowUp':
+                e.preventDefault();
+                moveArrow('up');
+                break;
+            case 'ArrowDown':
+                e.preventDefault();
+                moveArrow('down');
+                break;
+        }
+    });
 
     createBoard();
 });
@@ -94,7 +149,6 @@ document.addEventListener('click', (e) => {
 
             decoration.classList.add('selected');
             selectedChanged(id);
-            console.log(selected);
         }
     }
 
@@ -103,7 +157,8 @@ document.addEventListener('click', (e) => {
             ['path2', 'Path'],
             ['tree1', 'Tree'],
             ['fountain1', 'Fountain'],
-            ['dirt1', 'Dirt']
+            ['dirt1', 'Dirt'],
+            ['flowers1', 'Flowers'],
         ];
 
         const menu = document.querySelector('.menu');
@@ -141,3 +196,5 @@ function createAnElement(tag, classs, parent){
     return newElement;
 }
 
+//Se não estiver dando certo, tirar o evento de click e no html por onClicks(implementando nos novos botões criados no js tbm)
+//Aí junta tudo em um escopo só. Tudo, eu digo que se relaciona com o grid
