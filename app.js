@@ -52,7 +52,7 @@ document.addEventListener('DOMContentLoaded', () => {
     ];
 
     function createBoard(){
-        /*Something here ?*/
+        getGarden();
 
         for(let i = 0; i < 9; i++){
             for(let j = 0; j < 10; j++){
@@ -250,6 +250,16 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         localStorage.setItem('grid', JSON.stringify(gridToSaveObject));
+    }
+
+    function getGarden(){
+        const JSONOfTheSavedGrid = localStorage.getItem('grid');
+
+        if(!JSONOfTheSavedGrid) return;
+
+        const savedGarden = JSON.parse(JSONOfTheSavedGrid);
+
+        map = savedGarden.grid;
     }
 
 
