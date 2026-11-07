@@ -402,35 +402,42 @@ document.addEventListener('DOMContentLoaded', () => {
         sky.appendChild(cloud);
     }
 
-
     function randomValues(min, max){
         return Math.floor(Math.random() * ( max - min)) + (min);
     }
 
+    // x -> (400 e -500) não pode estar entre
+    // y -> (50 e -600) não pode estar entre -> na verdade pode sim
     /*
-    function randomXY(){
-        let number;
-        do{
-            number = randomValues(-800, 800);
-        }while(number <= 100 && number >= -100);
-
-        return number;
-    }
-
-
-    for(let i = 0; i < 5; i++){
-        const x = randomXY();
-        const y = randomXY()
-        makeCloud(x, y);
-    }
-
+        //bottom right
+        makeCloud(400, 50)
+        //bottom left
+        makeCloud(-500, 50)
+        //top right
+        makeCloud(400, -600);
+        //top left
+        makeCloud(-500, -600);
     */
+    function randomXY(){
+        let x;
+        do{
+            x = randomValues(-800,800);
+        }while(x > -500 && x < 400);
 
-    for(let i = 0; i < 50; i++){
-        const x = randomValues(-800, 800);
-        const y = randomValues(-800, 800)
+        let y;
+        do{
+            y = randomValues(-700, 100);
+        }while(y > -100 && y < 50);
+
+        return {x, y};
+    }
+
+    for(let i = 0; i < randomValues(5, 80); i ++){
+        const x = randomXY().x;
+        const y = randomXY().y;
         makeCloud(x, y);
     }
+
 });
 
 
