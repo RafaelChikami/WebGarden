@@ -389,6 +389,48 @@ document.addEventListener('DOMContentLoaded', () => {
     /*--------------------- THE END ---------------------*/
 
     createBoard();
+
+    /*--------------------- CLOUDS ---------------------*/
+
+    function makeCloud(x, y){
+        const sky = document.querySelector('.sky');
+
+        const cloud = document.createElement('div');
+        cloud.classList.add('clouds');
+        cloud.style.left = `${x}px`;
+        cloud.style.top = `${y}px`;
+        sky.appendChild(cloud);
+    }
+
+
+    function randomValues(min, max){
+        return Math.floor(Math.random() * ( max - min)) + (min);
+    }
+
+    /*
+    function randomXY(){
+        let number;
+        do{
+            number = randomValues(-800, 800);
+        }while(number <= 100 && number >= -100);
+
+        return number;
+    }
+
+
+    for(let i = 0; i < 5; i++){
+        const x = randomXY();
+        const y = randomXY()
+        makeCloud(x, y);
+    }
+
+    */
+
+    for(let i = 0; i < 50; i++){
+        const x = randomValues(-800, 800);
+        const y = randomValues(-800, 800)
+        makeCloud(x, y);
+    }
 });
 
 

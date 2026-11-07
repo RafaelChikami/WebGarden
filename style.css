@@ -11,6 +11,21 @@ body{
   overflow: hidden;
 }
 
+.clouds{
+    background-image: url(imgs/cloud.png);
+    height: 96px;
+    width: 96px;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    z-index: -1;
+    position: absolute;
+}
+
+.sky{
+    position: relative;
+}
+
 /* grid and things */
 #grid {
     height: 432px;
