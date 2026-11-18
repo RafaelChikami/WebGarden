@@ -1,3 +1,5 @@
+
+
 document.addEventListener('DOMContentLoaded', () => {
     const grid = document.querySelector('#grid');
     const width = 10;
@@ -448,7 +450,7 @@ document.addEventListener('DOMContentLoaded', () => {
         timeElement.innerText = `${hours}:${minutes}`;
     }
     timeSetting();
-    
+
     setInterval(() => {
         timeSetting();
     }, 1000);
