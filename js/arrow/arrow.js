@@ -1,10 +1,12 @@
+import { global } from '../dataManagers/globalDataObject.js';
+
 function createArrow(){
     const arrowElement = document.createElement('div');
     arrowElement.classList.add('arrow');
     arrowElement.id = 'arrow';
-    arrowElement.style.left = `${(arrowPosition % width) * tileSize}px`; //cuida da coluna 0
-    arrowElement.style.top = `${Math.floor(arrowPosition / width) * tileSize}px`; //cuida da linha
-    grid.appendChild(arrowElement);
+    arrowElement.style.left = `${(global.arrowPosition % global.width) * global.tileSize}px`; //cuida da coluna 0
+    arrowElement.style.top = `${Math.floor(global.arrowPosition / global.width) * global.tileSize}px`; //cuida da linha
+    global.grid.appendChild(arrowElement);
 }
 
 function moveArrow(direction){

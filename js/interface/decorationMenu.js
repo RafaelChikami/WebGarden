@@ -1,3 +1,5 @@
+import { killArrow } from '../arrow/arrow.js';
+
 function decorationMenu(){
     const decorationsList = [
         ['path2', 'Path'],
@@ -8,6 +10,7 @@ function decorationMenu(){
     ];
 
     const menu = document.querySelector('.menu');
+    const editButton = document.querySelector('#edit-button');
 
     editButton.remove();
 
@@ -39,4 +42,23 @@ function createAnElement(tag, classs, parent){
     newElement.classList.add(classs);
     parent.appendChild(newElement);
     return newElement;
+}
+
+function removeDecorationMenu(){
+    killArrow();
+
+    const decorationMenuDiv = document.querySelector('.decoration-menu-div');
+    decorationMenuDiv.remove();
+
+    const newEditButton = document.createElement('button');
+    newEditButton.setAttribute('id', 'edit-button');
+    newEditButton.innerText = 'EDIT';
+
+    const menu = document.querySelector('.menu');
+    menu.appendChild(newEditButton);
+}
+
+export {
+    decorationMenu,
+    removeDecorationMenu,
 }

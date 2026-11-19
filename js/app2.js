@@ -1,6 +1,9 @@
 //imports >-<
 import { global } from './dataManagers/globalDataObject.js';
 import { createBoard } from './garden/buildGarden.js';
+import { createArrow } from './arrow/arrow.js';
+import { decorationMenu, removeDecorationMenu } from './interface/decorationMenu.js';
+import { selectedChanged } from './garden/editGarden.js';
 
 document.addEventListener('DOMContentLoaded', () => {
     // -------------- JARDIM --------------
@@ -10,28 +13,56 @@ document.addEventListener('DOMContentLoaded', () => {
     document.addEventListener('keydown', (e) => {
         switch(e.code){
             case 'ArrowLeft':
+                e.preventDefault();
                 break;
             case 'ArrowRight':
+                e.preventDefault();
                 break;
             case 'ArrowUp':
+                e.preventDefault();
                 break;
             case 'ArrowDown':
+                e.preventDefault();
                 break;
             case 'Space':
+                e.preventDefault();
                 break;
         }
     });
 
     document.addEventListener('click', (e) => {
+        const editButton = document.querySelector('#edit-button');
+        const goBackButton = document.querySelector('.goback-button');
+
         if(e.target === editButton){
+            createArrow();
+            decorationMenu();
             return;
         }
 
         if(e.target === goBackButton){
+            removeDecorationMenu();
             return;
         }
 
         if(e.target.classList.contains('decoration-img')){
+            const id = e.target.parentElement.id;
+            const decoration = document.getElementById(id);
+
+            if(decoration.classList.contains('selected')){
+                decoration.classList.remove('selected');
+                selectedChanged(null);
+            }else{
+                const others = document.querySelectorAll('.selected');
+                if(others.length > 0){
+                    for(let i = 0; i < others.length; i++){
+                        others[i].classList.remove('selected');
+                    }
+                }
+
+                decoration.classList.add('selected');
+                selectedChanged(id);
+            }
             return;
         }
     });
