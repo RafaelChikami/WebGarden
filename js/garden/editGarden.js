@@ -1,3 +1,5 @@
+import { global } from '../dataManagers/globalDataObject.js';
+
 function selectedChanged(value){
     let newValue;
 
@@ -18,13 +20,13 @@ function selectedChanged(value){
             newValue = 'flowers';
             break;
     }
-    selected = newValue;
-    console.log(selected);
+    global.selected = newValue;
+    console.log(global.selected);
 }
 
 
 function changeGarden(){
-    if(selected === null) return;
+    if(global.selected === null) return;
 
     const gridSquares = document.querySelectorAll('.logic-grid');
     const arrow = document.querySelector('.arrow');
@@ -50,7 +52,7 @@ function changeGarden(){
 
     const element = document.getElementById(whereToChange);
     element.className = '';
-    element.classList.add(selected);
+    element.classList.add(global.selected);
     element.classList.add('logic-grid');
 }
 

@@ -11,26 +11,26 @@ function createArrow(){
 
 function moveArrow(direction){
     const arrowElement = document.getElementById('arrow');
-    let newPosition = arrowPosition;
+    let newPosition = global.arrowPosition;
 
     switch(direction){
         case 'left':
-            if(arrowPosition % width !== 0) newPosition = arrowPosition - 1;
+            if(global.arrowPosition % global.width !== 0) newPosition = global.arrowPosition - 1;
             break;
         case 'right':
-            if(arrowPosition % width !== width -1) newPosition = arrowPosition + 1;
+            if(global.arrowPosition % global.width !== global.width -1) newPosition = global.arrowPosition + 1;
             break;
         case 'up':
-            if(arrowPosition - width >= 0) newPosition = arrowPosition - width
+            if(global.arrowPosition - global.width >= 0) newPosition = global.arrowPosition - global.width;
             break;
         case 'down':
-            if(arrowPosition + width < width * 9) newPosition = arrowPosition + width;
+            if(global.arrowPosition + global.width < global.width * 9) newPosition = global.arrowPosition + global.width;
             break;
     }
 
-    arrowPosition = newPosition;
-    arrowElement.style.left = `${(arrowPosition % width) * tileSize}px`;
-    arrowElement.style.top = `${Math.floor(arrowPosition / width) * tileSize}px`;
+    global.arrowPosition = newPosition;
+    arrowElement.style.left = `${(global.arrowPosition % global.width) * global.tileSize}px`;
+    arrowElement.style.top = `${Math.floor(global.arrowPosition / global.width) * global.tileSize}px`;
 }
 
 function killArrow(){

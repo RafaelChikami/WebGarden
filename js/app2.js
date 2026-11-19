@@ -1,9 +1,10 @@
 //imports >-<
 import { global } from './dataManagers/globalDataObject.js';
 import { createBoard } from './garden/buildGarden.js';
-import { createArrow } from './arrow/arrow.js';
+import { createArrow, moveArrow } from './arrow/arrow.js';
 import { decorationMenu, removeDecorationMenu } from './interface/decorationMenu.js';
-import { selectedChanged } from './garden/editGarden.js';
+import { selectedChanged, changeGarden } from './garden/editGarden.js';
+import { saveGarden } from './garden/storageGarden.js';
 
 document.addEventListener('DOMContentLoaded', () => {
     // -------------- JARDIM --------------
@@ -14,18 +15,24 @@ document.addEventListener('DOMContentLoaded', () => {
         switch(e.code){
             case 'ArrowLeft':
                 e.preventDefault();
+                moveArrow('left');
                 break;
             case 'ArrowRight':
                 e.preventDefault();
+                moveArrow('right');
                 break;
             case 'ArrowUp':
                 e.preventDefault();
+                moveArrow('up');
                 break;
             case 'ArrowDown':
                 e.preventDefault();
+                moveArrow('down');
                 break;
             case 'Space':
                 e.preventDefault();
+                changeGarden();
+                saveGarden();
                 break;
         }
     });
