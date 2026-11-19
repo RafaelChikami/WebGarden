@@ -1,3 +1,15 @@
+import { global } from '../dataManagers/globalDataObject.js';
+
+function getGarden(){
+    const JSONOfTheSavedGrid = localStorage.getItem('grid');
+
+    if(!JSONOfTheSavedGrid) return;
+
+    const savedGarden = JSON.parse(JSONOfTheSavedGrid);
+
+    global.map = savedGarden.grid;
+}
+
 function saveGarden(){
     const gridElements = document.querySelectorAll('.logic-grid');
 
@@ -94,7 +106,7 @@ function saveGarden(){
     localStorage.setItem('grid', JSON.stringify(gridToSaveObject));
 }
 
-
 export {
+    getGarden,
     saveGarden,
 }

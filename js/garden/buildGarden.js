@@ -1,15 +1,18 @@
+import { global } from '../dataManagers/globalDataObject.js';
+import { getGarden } from './storageGarden.js';
+
 function createBoard(){
     getGarden();
 
     for(let i = 0; i < 9; i++){
         for(let j = 0; j < 10; j++){
             const square = document.createElement('div');
-            square.setAttribute('id', i * width + j);
-            const char = map[i][j];
+            square.setAttribute('id', i * global.width + j);
+            const char = global.map[i][j];
             addMapElement(square, char, j, i);
             square.classList.add('logic-grid');
-            grid.appendChild(square);
-            squares.push(square);
+            global.grid.appendChild(square);
+            global.squares.push(square);
         }
     }
 }
@@ -37,5 +40,4 @@ function addMapElement(square, char, x, y){
 
 export {
     createBoard,
-    addMapElement,
 }
