@@ -38,8 +38,14 @@ function randomXY(){
     return {x, y};
 }
 
-for(let i = 0; i < randomValues(5, 80); i ++){
+function spawnClouds(){
+    for(let i = 0; i < randomValues(5, 80); i ++){
     const x = randomXY().x;
     const y = randomXY().y;
     makeCloud(x, y);
+}
+}
+
+export {
+    spawnClouds,
 }

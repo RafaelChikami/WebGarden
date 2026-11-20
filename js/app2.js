@@ -5,12 +5,14 @@ import { createArrow, moveArrow } from './arrow/arrow.js';
 import { decorationMenu, removeDecorationMenu } from './interface/decorationMenu.js';
 import { selectedChanged, changeGarden } from './garden/editGarden.js';
 import { saveGarden } from './garden/storageGarden.js';
+import { spawnClouds } from './ambience/clouds.js';
+import { timeSetting } from './settings/timeSetting.js';
 
 document.addEventListener('DOMContentLoaded', () => {
-    // -------------- JARDIM --------------
+    // -------------- GARDEN --------------
     createBoard();
 
-    // -------------- EVENTOS --------------
+    // -------------- EVENTS --------------
     document.addEventListener('keydown', (e) => {
         switch(e.code){
             case 'ArrowLeft':
@@ -74,7 +76,12 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // -------------- NUVEM --------------
+    // -------------- CLOUDS --------------
+    spawnClouds();
 
-    // -------------- HORÁRIO --------------
+    // -------------- SETTINGS --------------
+    timeSetting();
+    setInterval(() => {
+        timeSetting();
+    }, 100);
 });
